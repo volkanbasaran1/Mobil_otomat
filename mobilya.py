@@ -30,7 +30,7 @@ TG_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TG_CHAT = os.environ.get("TELEGRAM_CHAT_ID", "")
 IG_USER = os.environ.get("IG_USER_ID", "")
 IG_TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
-METIN_MODELLERI = [os.environ.get("GEMINI_TEXT_MODEL", "gemini-2.5-flash"), "gemini-flash-latest"]
+METIN_MODELLERI = [os.environ.get("GEMINI_TEXT_MODEL", "gemini-2.5-flash-lite"), "gemini-2.5-flash", "gemini-flash-latest"]
 RESIM_MODELLERI = [os.environ.get("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image")]
 
 KATEGORILER = [
@@ -98,15 +98,26 @@ def gemini_metin(istek):
     for model in METIN_MODELLERI:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         for deneme in range(3):
-            r = requests.post(url, params={"key": GEMINI_KEY}, json=govde, timeout=90)
+            try:
+                r = requests.post(url, params={"key": GEMINI_KEY}, json=govde, timeout=45)
+            except requests.RequestException as e:
+                son_hata = f"{model}: baglanti/zaman asimi ({type(e).__name__})"
+                log("metin", son_hata, hata=True)
+                time.sleep(5)
+                continue
             if r.status_code == 200:
-                metin = r.json()["candidates"][0]["content"]["parts"][0]["text"]
-                return json.loads(metin)
+                try:
+                    metin = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                    return json.loads(metin)
+                except (KeyError, IndexError, json.JSONDecodeError) as e:
+                    son_hata = f"{model}: bozuk cevap ({e})"
+                    continue
             son_hata = f"{model}: {r.status_code} {r.text[:200]}"
-            if r.status_code == 429:
-                time.sleep(20)
-            else:
-                break
+            log("metin", son_hata, hata=True)
+            if r.status_code in (429, 500, 503):
+                time.sleep(15)
+                continue
+            break  # 400/403/404 gibi: bu modelle olmaz, siradaki modele gec
     raise RuntimeError("Gemini metin hatasi: " + str(son_hata))
 
 

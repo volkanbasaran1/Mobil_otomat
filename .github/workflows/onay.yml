@@ -1,0 +1,38 @@
+name: Onay kontrol
+
+on:
+  schedule:
+    - cron: "*/10 5-19 * * *"   # gunduz saatlerinde 10 dakikada bir Telegram cevabini kontrol eder
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mobilya-veri
+  cancel-in-progress: false
+
+jobs:
+  kontrol:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+      - run: pip install -r requirements.txt
+      - name: Telegram cevaplarini isle
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          IG_USER_ID: ${{ secrets.IG_USER_ID }}
+          IG_ACCESS_TOKEN: ${{ secrets.IG_ACCESS_TOKEN }}
+        run: python mobilya.py kontrol
+      - name: Sonuclari kaydet
+        if: always()
+        run: |
+          git config user.name "mobilya-bot"
+          git config user.email "bot@users.noreply.github.com"
+          git add -A data images
+          git diff --cached --quiet || (git commit -m "Onay durumu" && git pull --rebase && git push)

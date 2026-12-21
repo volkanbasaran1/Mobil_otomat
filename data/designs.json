@@ -1,0 +1,30 @@
+[
+  {
+    "id": 1,
+    "tarih": "2026-12-21",
+    "kategori": "mutfak dolabi",
+    "durum": "beklemede",
+    "isim": "Fjord Hane",
+    "stil": "İskandinav Minimalizm",
+    "malzeme": "Mat Fincan Beyazı MDF ve FSC sertifikalı Dişbudak Ahşap Detaylar",
+    "renk": "Krem Beyaz, Doğal Açık Meşe ve Adaçayı Yeşili",
+    "aciklama": "Gün ışığını seven evler için tasarlanan Fjord Hane mutfak dolapları, 240x260 cm ölçüleriyle dar alanlara bile ferahlık katıyor. Gizli kulpsuz entegre tutamaklar ve dikey ahşap çıta detayları, İskandinav doğallığını modern işlevsellikle buluşturuyor. Geniş kiler modülü ve yumuşak kapanan çekmeceleriyle hem düzenli hem de çok sıcak bir mutfak deneyimi sunuyor.",
+    "hashtagler": [
+      "#mutfaktasarımı",
+      "#skandinavmutfak",
+      "#ahşapdetay",
+      "#minimalistyaşam",
+      "#mutfakdekorasyonu",
+      "#modernmutfak",
+      "#içmimaritasarım",
+      "#ferahalan",
+      "#evdekorasyonu",
+      "#nordickitchen",
+      "#kitchendesign",
+      "#scandihome"
+    ],
+    "gorsel_prompt": "Photorealistic interior photograph of a modern Scandinavian kitchen, matte pastel sage green and crisp white cabinets with vertical natural ash wood slat accents, minimalist handleless design. Soft morning natural light streaming through a large window, light oak wooden flooring, minimal ceramic vases on the oak countertop, clean and airy atmosphere, architectural photography, 8k resolution, shot on 35mm lens, no text, no people, no logos.",
+    "gorsel_dosya": "images/2026-12-21-0001.jpg",
+    "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-21-0001.jpg"
+  }
+]

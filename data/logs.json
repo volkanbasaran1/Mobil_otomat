@@ -1,0 +1,128 @@
+[
+  {
+    "zaman": "2026-12-21T13:32:55.587863Z",
+    "adim": "model",
+    "hata": false,
+    "mesaj": "Bulunan metin modelleri: ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'] | gorsel: ['gemini-3.1-flash-image', 'gemini-3.1-flash-image-preview', 'gemini-3.1-flash-lite-image', 'gemini-3-pro-image']"
+  },
+  {
+    "zaman": "2026-12-21T13:33:40.632590Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.8-flash: baglanti/zaman asimi (ReadTimeout)"
+  },
+  {
+    "zaman": "2026-12-21T13:33:46.338404Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-21T13:34:29.784166Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-21T13:35:30.613514Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-21T13:36:50.735144Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-21T13:37:10.858983Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-21T13:37:50.960063Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-21T13:38:51.068031Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-21T13:40:11.811790Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.6-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-21T13:40:34.545082Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.6-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-21T13:41:30.854119Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.6-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-21T13:42:30.957283Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.6-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-21T13:43:51.051296Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-21T13:44:11.170934Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-21T13:44:51.275140Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-21T13:45:51.364850Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.5-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-21T13:47:13.741745Z",
+    "adim": "resim",
+    "hata": true,
+    "mesaj": "Cloudflare hata: Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Bearer curl \"https://api.cloudflare.com/client/v4/user/tokens/verify\" \\\\\\n  -H \"Authorization: Bearer ***\"'"
+  },
+  {
+    "zaman": "2026-12-21T13:47:23.742861Z",
+    "adim": "resim",
+    "hata": true,
+    "mesaj": "Cloudflare hata: Invalid leading whitespace, reserved character(s), or return character(s) in header value: 'Bearer curl \"https://api.cloudflare.com/client/v4/user/tokens/verify\" \\\\\\n  -H \"Authorization: Bearer ***\"'"
+  },
+  {
+    "zaman": "2026-12-21T13:47:33.848181Z",
+    "adim": "resim",
+    "hata": true,
+    "mesaj": "Gemini gemini-3.1-flash-image 429"
+  },
+  {
+    "zaman": "2026-12-21T13:47:41.236958Z",
+    "adim": "uret",
+    "hata": false,
+    "mesaj": "Tasarim #1 uretildi ve onaya gonderildi: Fjord Hane"
+  }
+]

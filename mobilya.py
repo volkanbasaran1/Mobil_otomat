@@ -10,6 +10,7 @@ import io
 import json
 import os
 import random
+import re
 import sys
 import time
 import urllib.parse
@@ -30,8 +31,9 @@ TG_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TG_CHAT = os.environ.get("TELEGRAM_CHAT_ID", "")
 IG_USER = os.environ.get("IG_USER_ID", "")
 IG_TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
-METIN_MODELLERI = [os.environ.get("GEMINI_TEXT_MODEL", "gemini-2.5-flash-lite"), "gemini-2.5-flash", "gemini-flash-latest", "gemini-2.0-flash"]
-RESIM_MODELLERI = [os.environ.get("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image")]
+YEDEK_METIN = ["gemini-3.8-flash", "gemini-flash-latest", "gemini-2.5-flash"]
+YEDEK_RESIM = ["gemini-2.5-flash-image"]
+_MODEL_ONBELLEK = {}
 
 KATEGORILER = [
     ("mutfak dolabi", "kitchen cabinets"),
@@ -91,11 +93,48 @@ def mesaj_gonder(metin):
 
 
 # ---------- yapay zeka ----------
+def _surum(ad):
+    m = re.search(r"gemini-(\d+(?:\.\d+)?)", ad)
+    return float(m.group(1)) if m else 0.0
+
+
+def modelleri_sec():
+    """Google'dan guncel model listesini ister; metin ve gorsel icin en yenileri secer."""
+    if _MODEL_ONBELLEK:
+        return _MODEL_ONBELLEK
+    metin, resim = [], []
+    try:
+        r = requests.get("https://generativelanguage.googleapis.com/v1beta/models",
+                         params={"key": GEMINI_KEY, "pageSize": 200}, timeout=30)
+        r.raise_for_status()
+        for m in r.json().get("models", []):
+            ad = m["name"].replace("models/", "")
+            if "generateContent" not in m.get("supportedGenerationMethods", []):
+                continue
+            if any(x in ad for x in ("tts", "live", "audio", "robotics", "computer", "embedding", "customtools")):
+                continue
+            if "image" in ad:
+                resim.append(ad)
+            elif "flash" in ad:
+                metin.append(ad)
+        # en yeni surum once; ayni surumde "lite" sona
+        metin.sort(key=lambda a: (-_surum(a), "lite" in a, a))
+        resim.sort(key=lambda a: (-_surum(a), a))
+        log("model", f"Bulunan metin modelleri: {metin[:6]} | gorsel: {resim[:4]}")
+    except Exception as e:  # noqa
+        log("model", f"Model listesi alinamadi, yedek liste kullaniliyor: {e}", hata=True)
+    ozel_metin = os.environ.get("GEMINI_TEXT_MODEL")
+    ozel_resim = os.environ.get("GEMINI_IMAGE_MODEL")
+    _MODEL_ONBELLEK["metin"] = ([ozel_metin] if ozel_metin else []) + (metin[:5] or YEDEK_METIN)
+    _MODEL_ONBELLEK["resim"] = ([ozel_resim] if ozel_resim else []) + (resim[:3] or YEDEK_RESIM)
+    return _MODEL_ONBELLEK
+
+
 def gemini_metin(istek):
     govde = {"contents": [{"parts": [{"text": istek}]}],
              "generationConfig": {"responseMimeType": "application/json", "temperature": 1.0}}
     son_hata = None
-    for model in METIN_MODELLERI:
+    for model in modelleri_sec()["metin"]:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
         for deneme in range(4):
             try:
@@ -157,7 +196,7 @@ def resim_uret(prompt):
     ham = None
     tam_prompt = prompt + ". Photorealistic interior photography, natural light, high detail, 4:5 portrait."
     if GEMINI_KEY:
-        for model in RESIM_MODELLERI:
+        for model in modelleri_sec()["resim"]:
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
                 r = requests.post(url, params={"key": GEMINI_KEY}, timeout=120, json={

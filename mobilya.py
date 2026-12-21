@@ -39,14 +39,21 @@ YEDEK_RESIM = ["gemini-2.5-flash-image"]
 _MODEL_ONBELLEK = {}
 
 KATEGORILER = [
-    ("mutfak dolabi", "kitchen cabinets"),
-    ("gardirop", "wardrobe"),
-    ("TV unitesi", "TV unit"),
-    ("calisma masasi", "home office desk"),
-    ("banyo dolabi", "bathroom vanity cabinet"),
+    ("berjer", "armchair"),
+    ("kanepe", "sofa"),
+    ("puf", "pouf ottoman"),
+    ("yemek sandalyesi", "dining chair"),
+    ("tekli koltuk", "lounge chair"),
+    ("bank", "upholstered bench"),
 ]
-STILLER = ["modern minimalist", "Skandinav", "endustriyel", "japandi", "mid-century modern",
-           "yumusak organik formlar", "cagdas luks", "rustik modern"]
+# Gunluk tasarimin esin kaynagi: nadir hayvanlar ve ozgun motifler
+ILHAMLAR = [
+    "bukalemun", "ahtapot", "pangolin", "aksolotl", "flamingo", "deniz at\u0131", "kaplumbaga", "muhur balig\u0131",
+    "kirpi", "baykus", "kelebek", "yusufcuk", "denizanasi", "tavus kusu", "mantar", "eglence parki carki",
+    "ay evreleri", "volkanik tas", "deniz kabugu", "kristal kume", "bulut", "yaprak damarlari", "origami turna",
+    "pavurya", "lama", "panda", "tukan", "karakurt desenli orumcek agi", "balina kuyrugu", "yengec", "penguen",
+    "okyanus dalgasi", "kaktus", "ay cicegi", "salyangoz kabugu", "kurbaga", "zurafa", "ari petegi", "nar",
+]
 
 
 # ---------- yardimcilar ----------
@@ -177,23 +184,26 @@ def gemini_metin(istek):
     raise RuntimeError("Gemini metin hatasi: " + str(son_hata))
 
 
-def konsept_uret(kategori_tr, kategori_en, stil_ipucu, gecmis):
-    kacin = "\n".join(f"- {t['isim']} | {t['stil']} | {t['malzeme']} | {t['renk']}" for t in gecmis[-60:]) or "(yok)"
-    istek = f"""Sen yaratici bir mobilya tasarimcisisin. Bugunun kategorisi: {kategori_tr}.
-Onerilen stil yonu: {stil_ipucu}. Ozgun, uretilebilir, Instagram'da dikkat cekecek yeni bir tasarim konsepti olustur.
+def konsept_uret(kategori_tr, kategori_en, ilham, gecmis):
+    kacin = "\n".join(f"- {t['isim']} | {t.get('ilham','')} | {t['malzeme']} | {t['renk']}" for t in gecmis[-60:]) or "(yok)"
+    istek = f"""Sen odullu, cesur ve yaratici bir mobilya tasarimcisisin. Gorevin NIS ve ozgun bir {kategori_tr} tasarlamak.
+Esin kaynagi: {ilham}. Hayvani veya nesneyi birebir taklit etme; formundan, dokusundan, renk gecislerinden ve karakterinden esinlen.
+Sonuc piyasada benzeri olmayan, Instagram'da akilda kalan, ama GERCEKTE URETILEBILIR bir oturma mobilyasi olsun:
+ahsap/metal iskelet, sunger dolgu, kumas/kadife/bukle/deri kaplama gibi gercek malzemeler kullan. Fantastik veya fiziksel olarak imkansiz formlar olmasin.
+Yapisi net olsun: tek bir urun, tum urun gorunur, saglam durus, rahat oturulabilir.
 
-Su tasarimlara BENZEMEMELI (isim, stil, malzeme, renk olarak farkli ol):
+Su tasarimlara BENZEMEMELI:
 {kacin}
 
 Sadece su JSON'u dondur:
 {{
- "isim": "kisa, akilda kalici Turkce urun adi",
- "stil": "tasarim stili",
+ "isim": "kisa, akilda kalici Turkce urun adi (ornek: Bukalemun Berjer)",
+ "stil": "tasarim stili (kisa)",
  "malzeme": "ana malzemeler",
  "renk": "renk paleti",
- "aciklama": "Instagram icin 3-4 cumlelik sicak, Turkce aciklama (olculer ve ozellikler dahil, abartisiz)",
+ "aciklama": "Instagram icin 3-4 cumlelik sicak, merak uyandiran Turkce aciklama; esin hikayesi, olculer ve konfor ozelligi dahil, abartisiz",
  "hashtagler": ["10-14 adet, # ile baslayan, Turkce ve birkac Ingilizce"],
- "gorsel_prompt": "Ingilizce, fotogerceksi ic mekan fotografi icin ayrintili prompt: {kategori_en}, malzeme, renk, isik, kamera acisi, ortam. Yazi, logo, insan icermesin."
+ "gorsel_prompt": "Ingilizce, ayrintili urun fotografi promptu: tek bir {kategori_en}, {ilham} esinli, fiziksel olarak gercekci, malzeme ve dokusu net, renkleri belirt, sade ve sik bir stüdyo veya minimal oturma odasi ortami, yumusak dogal isik, 3/4 on cephe kamera acisi, tum mobilya gorunur. Yazi, logo, insan, hayvan figuru icermesin."
 }}"""
     return gemini_metin(istek)
 
@@ -287,16 +297,26 @@ def resim_uret(prompt):
 # ---------- komutlar ----------
 def uret():
     tasarimlar = oku(TASARIMLAR, [])
+    bugun = datetime.date.today()
+    elle = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    for t in tasarimlar:
+        # Elle calistirildiysa veya bekleyen tasarim eskiyse gecersiz say, yenisini uret
+        if t["durum"] == "beklemede" and (elle or t["tarih"] < bugun.isoformat()):
+            t["durum"] = "suresi_doldu"
+            log("uret", f"Bekleyen tasarim #{t['id']} gecersiz sayildi")
     if any(t["durum"] == "beklemede" for t in tasarimlar):
         mesaj_gonder("Hatirlatma: onay bekleyen bir tasarim var. Cevap olarak 'onay' veya 'ret' yaz.")
         log("uret", "Onay bekleyen tasarim var, yenisi uretilmedi")
         return
-    bugun = datetime.date.today()
     sira = (len(tasarimlar)) % len(KATEGORILER)
     kat_tr, kat_en = KATEGORILER[sira]
+    kullanilan = {t.get("ilham") for t in tasarimlar[-30:]}
+    secenek = [i for i in ILHAMLAR if i not in kullanilan] or ILHAMLAR
+    ilham = random.choice(secenek)
+    log("uret", f"Bugunun kategorisi: {kat_tr}, esin kaynagi: {ilham}")
     konsept = None
     for deneme in range(4):
-        aday = konsept_uret(kat_tr, kat_en, random.choice(STILLER), tasarimlar)
+        aday = konsept_uret(kat_tr, kat_en, ilham, tasarimlar)
         if not tekrar_mi(aday, tasarimlar):
             konsept = aday
             break
@@ -315,7 +335,7 @@ def uret():
              "isim": konsept["isim"], "stil": konsept["stil"], "malzeme": konsept["malzeme"],
              "renk": konsept["renk"], "aciklama": konsept["aciklama"],
              "hashtagler": konsept["hashtagler"], "gorsel_prompt": konsept["gorsel_prompt"],
-             "gorsel_dosya": dosya,
+             "gorsel_dosya": dosya, "ilham": ilham,
              "gorsel_url": f"https://raw.githubusercontent.com/{REPO}/main/{dosya}"}
     tasarimlar.append(kayit)
     yaz(TASARIMLAR, tasarimlar)

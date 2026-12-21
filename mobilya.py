@@ -1,0 +1,323 @@
+"""Mobilya tasarim ve Instagram otomasyonu.
+
+Komutlar:
+  python mobilya.py uret   -> yeni tasarim uretir, Telegram'a onay icin gonderir
+  python mobilya.py kontrol -> Telegram'daki "onay" / "ret" cevaplarini isler
+"""
+import datetime
+import difflib
+import io
+import json
+import os
+import random
+import sys
+import time
+import urllib.parse
+
+import requests
+from PIL import Image
+
+KLASOR = os.path.dirname(os.path.abspath(__file__))
+VERI = os.path.join(KLASOR, "data")
+TASARIMLAR = os.path.join(VERI, "designs.json")
+DURUM = os.path.join(VERI, "state.json")
+LOG = os.path.join(VERI, "logs.json")
+RESIMLER = os.path.join(KLASOR, "images")
+
+REPO = os.environ.get("GITHUB_REPOSITORY", "volkanbasaran1/Mobil_otomat")
+GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
+TG_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
+TG_CHAT = os.environ.get("TELEGRAM_CHAT_ID", "")
+IG_USER = os.environ.get("IG_USER_ID", "")
+IG_TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
+METIN_MODELLERI = [os.environ.get("GEMINI_TEXT_MODEL", "gemini-2.5-flash"), "gemini-flash-latest"]
+RESIM_MODELLERI = [os.environ.get("GEMINI_IMAGE_MODEL", "gemini-2.5-flash-image")]
+
+KATEGORILER = [
+    ("mutfak dolabi", "kitchen cabinets"),
+    ("gardirop", "wardrobe"),
+    ("TV unitesi", "TV unit"),
+    ("calisma masasi", "home office desk"),
+    ("banyo dolabi", "bathroom vanity cabinet"),
+]
+STILLER = ["modern minimalist", "Skandinav", "endustriyel", "japandi", "mid-century modern",
+           "yumusak organik formlar", "cagdas luks", "rustik modern"]
+
+
+# ---------- yardimcilar ----------
+def oku(yol, varsayilan):
+    try:
+        with open(yol, encoding="utf-8") as f:
+            return json.load(f)
+    except (FileNotFoundError, json.JSONDecodeError):
+        return varsayilan
+
+
+def yaz(yol, veri):
+    os.makedirs(os.path.dirname(yol), exist_ok=True)
+    with open(yol, "w", encoding="utf-8") as f:
+        json.dump(veri, f, ensure_ascii=False, indent=2)
+
+
+def log(adim, mesaj, hata=False):
+    kayitlar = oku(LOG, [])
+    kayitlar.append({"zaman": datetime.datetime.utcnow().isoformat() + "Z",
+                     "adim": adim, "hata": hata, "mesaj": str(mesaj)[:500]})
+    yaz(LOG, kayitlar[-500:])
+    print(("HATA " if hata else "") + f"[{adim}] {mesaj}")
+
+
+def tg(yontem, **kw):
+    r = requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/{yontem}", timeout=60, **kw)
+    r.raise_for_status()
+    return r.json()
+
+
+def chat_id_bul():
+    global TG_CHAT
+    if TG_CHAT:
+        return TG_CHAT
+    for u in tg("getUpdates")["result"]:
+        m = u.get("message")
+        if m:
+            TG_CHAT = str(m["chat"]["id"])
+    if not TG_CHAT:
+        raise RuntimeError("Telegram sohbeti bulunamadi. Botu acip Start'a bastin mi?")
+    return TG_CHAT
+
+
+def mesaj_gonder(metin):
+    tg("sendMessage", data={"chat_id": chat_id_bul(), "text": metin})
+
+
+# ---------- yapay zeka ----------
+def gemini_metin(istek):
+    govde = {"contents": [{"parts": [{"text": istek}]}],
+             "generationConfig": {"responseMimeType": "application/json", "temperature": 1.0}}
+    son_hata = None
+    for model in METIN_MODELLERI:
+        url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+        for deneme in range(3):
+            r = requests.post(url, params={"key": GEMINI_KEY}, json=govde, timeout=90)
+            if r.status_code == 200:
+                metin = r.json()["candidates"][0]["content"]["parts"][0]["text"]
+                return json.loads(metin)
+            son_hata = f"{model}: {r.status_code} {r.text[:200]}"
+            if r.status_code == 429:
+                time.sleep(20)
+            else:
+                break
+    raise RuntimeError("Gemini metin hatasi: " + str(son_hata))
+
+
+def konsept_uret(kategori_tr, kategori_en, stil_ipucu, gecmis):
+    kacin = "\n".join(f"- {t['isim']} | {t['stil']} | {t['malzeme']} | {t['renk']}" for t in gecmis[-60:]) or "(yok)"
+    istek = f"""Sen yaratici bir mobilya tasarimcisisin. Bugunun kategorisi: {kategori_tr}.
+Onerilen stil yonu: {stil_ipucu}. Ozgun, uretilebilir, Instagram'da dikkat cekecek yeni bir tasarim konsepti olustur.
+
+Su tasarimlara BENZEMEMELI (isim, stil, malzeme, renk olarak farkli ol):
+{kacin}
+
+Sadece su JSON'u dondur:
+{{
+ "isim": "kisa, akilda kalici Turkce urun adi",
+ "stil": "tasarim stili",
+ "malzeme": "ana malzemeler",
+ "renk": "renk paleti",
+ "aciklama": "Instagram icin 3-4 cumlelik sicak, Turkce aciklama (olculer ve ozellikler dahil, abartisiz)",
+ "hashtagler": ["10-14 adet, # ile baslayan, Turkce ve birkac Ingilizce"],
+ "gorsel_prompt": "Ingilizce, fotogerceksi ic mekan fotografi icin ayrintili prompt: {kategori_en}, malzeme, renk, isik, kamera acisi, ortam. Yazi, logo, insan icermesin."
+}}"""
+    return gemini_metin(istek)
+
+
+def tekrar_mi(yeni, gecmis):
+    for t in gecmis:
+        if difflib.SequenceMatcher(None, yeni["isim"].lower(), t["isim"].lower()).ratio() > 0.8:
+            return True
+        ayni = sum(yeni[k].lower() == t[k].lower() for k in ("stil", "malzeme", "renk"))
+        if ayni == 3:
+            return True
+    return False
+
+
+def resim_uret(prompt):
+    """Once Gemini'yi, olmazsa ucretsiz Pollinations'i dener. JPEG 4:5 bayt dondurur."""
+    ham = None
+    tam_prompt = prompt + ". Photorealistic interior photography, natural light, high detail, 4:5 portrait."
+    if GEMINI_KEY:
+        for model in RESIM_MODELLERI:
+            try:
+                url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
+                r = requests.post(url, params={"key": GEMINI_KEY}, timeout=120, json={
+                    "contents": [{"parts": [{"text": tam_prompt}]}],
+                    "generationConfig": {"responseModalities": ["IMAGE"]}})
+                if r.status_code == 200:
+                    for p in r.json()["candidates"][0]["content"]["parts"]:
+                        if "inlineData" in p:
+                            import base64
+                            ham = base64.b64decode(p["inlineData"]["data"])
+                            break
+                else:
+                    log("resim", f"Gemini {model} {r.status_code}: {r.text[:150]}", hata=True)
+            except Exception as e:  # noqa
+                log("resim", f"Gemini hata: {e}", hata=True)
+            if ham:
+                break
+    if not ham:
+        for deneme in range(3):
+            try:
+                url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(tam_prompt) +
+                       f"?width=1024&height=1280&nologo=true&seed={random.randint(1, 10**6)}")
+                r = requests.get(url, timeout=180)
+                if r.status_code == 200 and r.content[:3] != b"<ht":
+                    ham = r.content
+                    break
+            except Exception as e:  # noqa
+                log("resim", f"Pollinations hata: {e}", hata=True)
+            time.sleep(10)
+    if not ham:
+        raise RuntimeError("Hicbir ucretsiz kaynaktan gorsel alinamadi")
+    img = Image.open(io.BytesIO(ham)).convert("RGB")
+    # 4:5 oranina kirp, 1080x1350 yap
+    w, h = img.size
+    hedef = 4 / 5
+    if w / h > hedef:
+        yeni_w = int(h * hedef)
+        img = img.crop(((w - yeni_w) // 2, 0, (w - yeni_w) // 2 + yeni_w, h))
+    else:
+        yeni_h = int(w / hedef)
+        img = img.crop((0, (h - yeni_h) // 2, w, (h - yeni_h) // 2 + yeni_h))
+    img = img.resize((1080, 1350))
+    cikti = io.BytesIO()
+    img.save(cikti, "JPEG", quality=92)
+    return cikti.getvalue()
+
+
+# ---------- komutlar ----------
+def uret():
+    tasarimlar = oku(TASARIMLAR, [])
+    if any(t["durum"] == "beklemede" for t in tasarimlar):
+        mesaj_gonder("Hatirlatma: onay bekleyen bir tasarim var. Cevap olarak 'onay' veya 'ret' yaz.")
+        log("uret", "Onay bekleyen tasarim var, yenisi uretilmedi")
+        return
+    bugun = datetime.date.today()
+    sira = (len(tasarimlar)) % len(KATEGORILER)
+    kat_tr, kat_en = KATEGORILER[sira]
+    konsept = None
+    for deneme in range(4):
+        aday = konsept_uret(kat_tr, kat_en, random.choice(STILLER), tasarimlar)
+        if not tekrar_mi(aday, tasarimlar):
+            konsept = aday
+            break
+        log("uret", f"Tekrar tespit edildi, yeniden deneniyor: {aday['isim']}")
+    if not konsept:
+        raise RuntimeError("4 denemede ozgun konsept uretilemedi")
+
+    jpeg = resim_uret(konsept["gorsel_prompt"])
+    no = len(tasarimlar) + 1
+    dosya = f"images/{bugun.isoformat()}-{no:04d}.jpg"
+    os.makedirs(RESIMLER, exist_ok=True)
+    with open(os.path.join(KLASOR, dosya), "wb") as f:
+        f.write(jpeg)
+
+    kayit = {"id": no, "tarih": bugun.isoformat(), "kategori": kat_tr, "durum": "beklemede",
+             "isim": konsept["isim"], "stil": konsept["stil"], "malzeme": konsept["malzeme"],
+             "renk": konsept["renk"], "aciklama": konsept["aciklama"],
+             "hashtagler": konsept["hashtagler"], "gorsel_prompt": konsept["gorsel_prompt"],
+             "gorsel_dosya": dosya,
+             "gorsel_url": f"https://raw.githubusercontent.com/{REPO}/main/{dosya}"}
+    tasarimlar.append(kayit)
+    yaz(TASARIMLAR, tasarimlar)
+
+    metin = (f"{kayit['isim']}  ({kat_tr})\n\n{kayit['aciklama']}\n\n{' '.join(kayit['hashtagler'])}\n\n"
+             "Bu gorsel yapay zeka ile olusturulmustur.\n\n"
+             "Paylasmak icin 'onay', vazgecmek icin 'ret' yaz.")
+    tg("sendPhoto", data={"chat_id": chat_id_bul(), "caption": metin[:1000]},
+       files={"photo": ("tasarim.jpg", jpeg, "image/jpeg")})
+    log("uret", f"Tasarim #{no} uretildi ve onaya gonderildi: {kayit['isim']}")
+
+
+def instagram_paylas(t):
+    if not (IG_USER and IG_TOKEN):
+        return None, "Instagram henuz bagli degil (IG_USER_ID / IG_ACCESS_TOKEN yok)"
+    aciklama = (f"{t['isim']}\n\n{t['aciklama']}\n\n{' '.join(t['hashtagler'])}\n\n"
+                "Bu gorsel yapay zeka ile olusturulmustur.")
+    base = "https://graph.facebook.com/v21.0"
+    r = requests.post(f"{base}/{IG_USER}/media", timeout=60,
+                      data={"image_url": t["gorsel_url"], "caption": aciklama, "access_token": IG_TOKEN})
+    if r.status_code != 200:
+        return None, f"Medya olusturma hatasi: {r.text[:300]}"
+    kap = r.json()["id"]
+    for _ in range(12):  # Instagram gorseli isleyene kadar bekle
+        d = requests.get(f"{base}/{kap}", params={"fields": "status_code", "access_token": IG_TOKEN}, timeout=30).json()
+        if d.get("status_code") == "FINISHED":
+            break
+        time.sleep(5)
+    r = requests.post(f"{base}/{IG_USER}/media_publish", timeout=60,
+                      data={"creation_id": kap, "access_token": IG_TOKEN})
+    if r.status_code != 200:
+        return None, f"Yayinlama hatasi: {r.text[:300]}"
+    return r.json()["id"], None
+
+
+def kontrol():
+    durum = oku(DURUM, {"offset": 0})
+    chat = chat_id_bul()
+    guncellemeler = tg("getUpdates", data={"offset": durum["offset"], "timeout": 0})["result"]
+    tasarimlar = oku(TASARIMLAR, [])
+    for u in guncellemeler:
+        durum["offset"] = u["update_id"] + 1
+        m = u.get("message")
+        if not m or str(m["chat"]["id"]) != str(chat):
+            continue
+        yazi = (m.get("text") or "").strip().lower()
+        bekleyen = [t for t in tasarimlar if t["durum"] == "beklemede"]
+        if yazi in ("onay", "evet", "ok", "onayla"):
+            if not bekleyen:
+                mesaj_gonder("Onay bekleyen tasarim yok.")
+                continue
+            t = bekleyen[-1]
+            t["durum"] = "onaylandi"
+            post_id, hata = instagram_paylas(t)
+            if post_id:
+                t["durum"] = "yayinlandi"
+                t["instagram_id"] = post_id
+                t["yayin_zamani"] = datetime.datetime.utcnow().isoformat() + "Z"
+                mesaj_gonder(f"Yayinlandi: {t['isim']}")
+                log("paylas", f"#{t['id']} yayinlandi, id={post_id}")
+            elif hata and "bagli degil" in hata:
+                mesaj_gonder(f"'{t['isim']}' onaylandi ve kaydedildi. {hata}. Instagram'i baglayinca paylasilacak.")
+                log("paylas", hata)
+            else:
+                t["durum"] = "hata"
+                t["hata"] = hata
+                mesaj_gonder(f"Paylasim basarisiz: {hata}")
+                log("paylas", hata, hata=True)
+        elif yazi in ("ret", "hayir", "hayır", "iptal"):
+            if bekleyen:
+                bekleyen[-1]["durum"] = "reddedildi"
+                mesaj_gonder(f"'{bekleyen[-1]['isim']}' reddedildi. Yarin yeni bir tasarim gelecek.")
+                log("onay", f"#{bekleyen[-1]['id']} reddedildi")
+    yaz(TASARIMLAR, tasarimlar)
+    yaz(DURUM, durum)
+
+
+if __name__ == "__main__":
+    komut = sys.argv[1] if len(sys.argv) > 1 else ""
+    try:
+        if komut == "uret":
+            uret()
+        elif komut == "kontrol":
+            kontrol()
+        else:
+            print(__doc__)
+            sys.exit(1)
+    except Exception as e:  # noqa
+        log(komut or "genel", e, hata=True)
+        try:
+            if TG_TOKEN:
+                mesaj_gonder(f"Otomasyon hatasi ({komut}): {str(e)[:300]}")
+        except Exception:
+            pass
+        sys.exit(1)

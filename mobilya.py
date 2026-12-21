@@ -29,6 +29,9 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "volkanbasaran1/Mobil_otomat")
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
 TG_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TG_CHAT = os.environ.get("TELEGRAM_CHAT_ID", "")
+CF_ACCOUNT = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")
+CF_TOKEN = os.environ.get("CLOUDFLARE_API_TOKEN", "")
+CF_MODEL = os.environ.get("CLOUDFLARE_IMAGE_MODEL", "@cf/black-forest-labs/flux-1-schnell")
 IG_USER = os.environ.get("IG_USER_ID", "")
 IG_TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
 YEDEK_METIN = ["gemini-3.8-flash", "gemini-flash-latest", "gemini-2.5-flash"]
@@ -193,39 +196,62 @@ def tekrar_mi(yeni, gecmis):
 
 def resim_uret(prompt):
     """Once Gemini'yi, olmazsa ucretsiz Pollinations'i dener. JPEG 4:5 bayt dondurur."""
+    import base64
     ham = None
     tam_prompt = prompt + ". Photorealistic interior photography, natural light, high detail, 4:5 portrait."
-    if GEMINI_KEY:
+
+    # 1) Cloudflare Workers AI (ucretsiz gunluk hak)
+    if CF_ACCOUNT and CF_TOKEN:
+        for deneme in range(2):
+            try:
+                r = requests.post(
+                    f"https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT}/ai/run/{CF_MODEL}",
+                    headers={"Authorization": f"Bearer {CF_TOKEN}"},
+                    json={"prompt": tam_prompt[:2000], "steps": 8}, timeout=90)
+                if r.status_code == 200 and r.json().get("success"):
+                    ham = base64.b64decode(r.json()["result"]["image"])
+                    break
+                log("resim", f"Cloudflare {r.status_code}: {r.text[:200]}", hata=True)
+            except Exception as e:  # noqa
+                log("resim", f"Cloudflare hata: {e}", hata=True)
+            time.sleep(10)
+    else:
+        log("resim", "Cloudflare anahtarlari yok, atlaniyor", hata=True)
+
+    # 2) Gemini gorsel (ucretsiz planda genelde kapali; 429 gelirse hemen vazgecer)
+    if not ham and GEMINI_KEY:
         for model in modelleri_sec()["resim"]:
             try:
                 url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-                r = requests.post(url, params={"key": GEMINI_KEY}, timeout=120, json={
+                r = requests.post(url, params={"key": GEMINI_KEY}, timeout=60, json={
                     "contents": [{"parts": [{"text": tam_prompt}]}],
                     "generationConfig": {"responseModalities": ["IMAGE"]}})
                 if r.status_code == 200:
                     for p in r.json()["candidates"][0]["content"]["parts"]:
                         if "inlineData" in p:
-                            import base64
                             ham = base64.b64decode(p["inlineData"]["data"])
                             break
                 else:
-                    log("resim", f"Gemini {model} {r.status_code}: {r.text[:150]}", hata=True)
+                    log("resim", f"Gemini {model} {r.status_code}", hata=True)
+                    if r.status_code == 429:
+                        break
             except Exception as e:  # noqa
                 log("resim", f"Gemini hata: {e}", hata=True)
             if ham:
                 break
+
+    # 3) Pollinations (son care, tek deneme, kisa sure)
     if not ham:
-        for deneme in range(3):
-            try:
-                url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(tam_prompt) +
-                       f"?width=1024&height=1280&nologo=true&seed={random.randint(1, 10**6)}")
-                r = requests.get(url, timeout=180)
-                if r.status_code == 200 and r.content[:3] != b"<ht":
-                    ham = r.content
-                    break
-            except Exception as e:  # noqa
-                log("resim", f"Pollinations hata: {e}", hata=True)
-            time.sleep(10)
+        try:
+            url = ("https://image.pollinations.ai/prompt/" + urllib.parse.quote(tam_prompt) +
+                   f"?width=1024&height=1280&nologo=true&seed={random.randint(1, 10**6)}")
+            r = requests.get(url, timeout=60)
+            if r.status_code == 200 and r.content[:3] != b"<ht":
+                ham = r.content
+            else:
+                log("resim", f"Pollinations {r.status_code}", hata=True)
+        except Exception as e:  # noqa
+            log("resim", f"Pollinations hata: {e}", hata=True)
     if not ham:
         raise RuntimeError("Hicbir ucretsiz kaynaktan gorsel alinamadi")
     img = Image.open(io.BytesIO(ham)).convert("RGB")

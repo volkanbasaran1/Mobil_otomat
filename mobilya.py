@@ -50,6 +50,19 @@ STILLER = ["modern minimalist", "Skandinav", "endustriyel", "japandi", "mid-cent
 
 
 # ---------- yardimcilar ----------
+def temizle(metin):
+    """Kayda veya mesaja girmeden once tum anahtar/token benzeri seyleri siler."""
+    m = str(metin)
+    for gizli in (GEMINI_KEY, TG_TOKEN, CF_TOKEN, CF_ACCOUNT, IG_TOKEN):
+        if gizli and len(gizli) > 6:
+            m = m.replace(gizli, "***")
+    m = re.sub(r"key=[^&\s'\"]+", "key=***", m)
+    m = re.sub(r"bot\d+:[A-Za-z0-9_-]+", "bot***", m)
+    m = re.sub(r"AIza[0-9A-Za-z_-]{20,}", "***", m)
+    m = re.sub(r"(?i)bearer\s+[A-Za-z0-9._-]{10,}", "Bearer ***", m)
+    return m
+
+
 def oku(yol, varsayilan):
     try:
         with open(yol, encoding="utf-8") as f:
@@ -67,14 +80,15 @@ def yaz(yol, veri):
 def log(adim, mesaj, hata=False):
     kayitlar = oku(LOG, [])
     kayitlar.append({"zaman": datetime.datetime.utcnow().isoformat() + "Z",
-                     "adim": adim, "hata": hata, "mesaj": str(mesaj)[:500]})
+                     "adim": adim, "hata": hata, "mesaj": temizle(mesaj)[:500]})
     yaz(LOG, kayitlar[-500:])
-    print(("HATA " if hata else "") + f"[{adim}] {mesaj}")
+    print(("HATA " if hata else "") + f"[{adim}] {temizle(mesaj)}")
 
 
 def tg(yontem, **kw):
     r = requests.post(f"https://api.telegram.org/bot{TG_TOKEN}/{yontem}", timeout=60, **kw)
-    r.raise_for_status()
+    if r.status_code != 200:
+        raise RuntimeError(f"Telegram {yontem} hatasi {r.status_code}: {temizle(r.text[:200])}")
     return r.json()
 
 
@@ -393,7 +407,7 @@ if __name__ == "__main__":
         log(komut or "genel", e, hata=True)
         try:
             if TG_TOKEN:
-                mesaj_gonder(f"Otomasyon hatasi ({komut}): {str(e)[:300]}")
+                mesaj_gonder(f"Otomasyon hatasi ({komut}): {temizle(e)[:300]}")
         except Exception:
             pass
         sys.exit(1)

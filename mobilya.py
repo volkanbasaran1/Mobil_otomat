@@ -148,14 +148,14 @@ def modelleri_sec():
             elif "flash" in ad:
                 metin.append(ad)
         # en yeni surum once; ayni surumde "lite" sona
-        metin.sort(key=lambda a: (-_surum(a), "lite" in a, a))
+        metin.sort(key=lambda a: (any(x in a for x in ("preview", "exp")), -_surum(a), "lite" in a, a))
         resim.sort(key=lambda a: (-_surum(a), a))
         log("model", f"Bulunan metin modelleri: {metin[:6]} | gorsel: {resim[:4]}")
     except Exception as e:  # noqa
         log("model", f"Model listesi alinamadi, yedek liste kullaniliyor: {e}", hata=True)
     ozel_metin = os.environ.get("GEMINI_TEXT_MODEL")
     ozel_resim = os.environ.get("GEMINI_IMAGE_MODEL")
-    _MODEL_ONBELLEK["metin"] = ([ozel_metin] if ozel_metin else []) + (metin[:3] or YEDEK_METIN)
+    _MODEL_ONBELLEK["metin"] = ([ozel_metin] if ozel_metin else []) + (metin[:6] or YEDEK_METIN)
     _MODEL_ONBELLEK["resim"] = ([ozel_resim] if ozel_resim else []) + (resim[:3] or YEDEK_RESIM)
     return _MODEL_ONBELLEK
 
@@ -166,9 +166,9 @@ def gemini_metin(istek):
     son_hata = None
     for model in modelleri_sec()["metin"]:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        for deneme in range(3):
+        for deneme in range(2):
             try:
-                r = requests.post(url, params={"key": GEMINI_KEY}, json=govde, timeout=45)
+                r = requests.post(url, params={"key": GEMINI_KEY}, json=govde, timeout=40)
             except requests.RequestException as e:
                 son_hata = f"{model}: baglanti/zaman asimi ({type(e).__name__})"
                 log("metin", son_hata, hata=True)
@@ -184,10 +184,34 @@ def gemini_metin(istek):
             son_hata = f"{model}: {r.status_code} {r.text[:200]}"
             log("metin", son_hata, hata=True)
             if r.status_code in (429, 500, 503):
-                time.sleep(10 * (deneme + 1))  # 10, 20, 30 sn bekle
+                time.sleep(6 * (deneme + 1))
                 continue
             break  # 400/403/404 gibi: bu modelle olmaz, siradaki modele gec
+    # Google tamamen meshulse Cloudflare'in metin modeline gec
+    if CF_ACCOUNT and CF_TOKEN:
+        try:
+            return cloudflare_metin(istek)
+        except Exception as e:  # noqa
+            log("metin", f"Cloudflare metin yedegi de basarisiz: {e}", hata=True)
     raise RuntimeError("Gemini metin hatasi: " + str(son_hata))
+
+
+def cloudflare_metin(istek):
+    model = os.environ.get("CLOUDFLARE_TEXT_MODEL", "@cf/meta/llama-3.3-70b-instruct-fp8-fast")
+    r = requests.post(
+        f"https://api.cloudflare.com/client/v4/accounts/{CF_ACCOUNT}/ai/run/{model}",
+        headers={"Authorization": f"Bearer {CF_TOKEN}"}, timeout=90,
+        json={"messages": [
+            {"role": "system", "content": "Sadece gecerli JSON dondur, baska hicbir sey yazma."},
+            {"role": "user", "content": istek}], "max_tokens": 1500, "temperature": 1.0})
+    if r.status_code != 200:
+        raise RuntimeError(f"Cloudflare metin {r.status_code}: {temizle(r.text[:200])}")
+    cevap = r.json()["result"]["response"]
+    if isinstance(cevap, dict):
+        return cevap
+    m = re.search(r"\{.*\}", cevap, re.S)
+    log("metin", "Cloudflare metin modeli kullanildi")
+    return json.loads(m.group(0))
 
 
 def konsept_uret(kategori_tr, kategori_en, ilham, gecmis):

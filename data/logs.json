@@ -448,5 +448,65 @@
     "adim": "paylas",
     "hata": false,
     "mesaj": "Instagram henuz bagli degil (IG_USER_ID / IG_ACCESS_TOKEN yok)"
+  },
+  {
+    "zaman": "2026-12-22T16:31:34.481601Z",
+    "adim": "uret",
+    "hata": false,
+    "mesaj": "Bugunun kategorisi: puf, esin kaynagi: origami turna"
+  },
+  {
+    "zaman": "2026-12-22T16:31:34.579435Z",
+    "adim": "model",
+    "hata": false,
+    "mesaj": "Bulunan metin modelleri: ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'] | gorsel: ['gemini-3.1-flash-image', 'gemini-3.1-flash-image-preview', 'gemini-3.1-flash-lite-image', 'gemini-3-pro-image']"
+  },
+  {
+    "zaman": "2026-12-22T16:31:35.634939Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-22T16:32:21.691090Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.8-flash: baglanti/zaman asimi (ReadTimeout)"
+  },
+  {
+    "zaman": "2026-12-22T16:32:28.112077Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.7-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-22T16:32:34.936219Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.7-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-22T16:33:20.468193Z",
+    "adim": "resim",
+    "hata": true,
+    "mesaj": "Cloudflare 404: {\"result\":null,\"success\":false,\"errors\":[{\"code\":7003,\"message\":\"Could not route to /client/v4/accounts/***/ai/run/@cf/black-forest-labs/flux-1-schnel"
+  },
+  {
+    "zaman": "2026-12-22T16:33:30.502167Z",
+    "adim": "resim",
+    "hata": true,
+    "mesaj": "Cloudflare 404: {\"result\":null,\"success\":false,\"errors\":[{\"code\":7003,\"message\":\"Could not route to /client/v4/accounts/***/ai/run/@cf/black-forest-labs/flux-1-schnel"
+  },
+  {
+    "zaman": "2026-12-22T16:33:40.599510Z",
+    "adim": "resim",
+    "hata": true,
+    "mesaj": "Gemini gemini-3.1-flash-image 429"
+  },
+  {
+    "zaman": "2026-12-22T16:33:45.462314Z",
+    "adim": "uret",
+    "hata": false,
+    "mesaj": "Tasarim #3 uretildi ve onaya gonderildi: Turna Katman Puf"
   }
 ]

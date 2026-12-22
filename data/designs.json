@@ -57,5 +57,34 @@
     "gorsel_dosya": "images/2026-12-22-0002.jpg",
     "ilham": "nar",
     "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-22-0002.jpg"
+  },
+  {
+    "id": 3,
+    "tarih": "2026-12-22",
+    "kategori": "puf",
+    "durum": "beklemede",
+    "isim": "Turna Katman Puf",
+    "stil": "Geometrik Japandi & Minimalist Studio",
+    "malzeme": "Gizli Ahşap ve Çelik İskelet, Yüksek Dansite HR Sünger, Dokulu Kırık Beyaz Bukle Kumaş ve Mat Siyah Metal Kaide",
+    "renk": "Kırık Beyaz, Sis Grisi ve Mat Siyah",
+    "aciklama": "Kağıdın katlanma sanatından ilham alan Turna Katman Puf, origami keskinliğini yumuşak bukle kumaşın dokunsal sıcaklığıyla buluşturuyor. Geometrik panellerle şekillendirilen ergonomik HR sünger yapısı, mekanda heykelsi bir duruş sergilerken üst düzey oturma konforu sunar. 70x65 cm taban ölçüsü ve 42 cm ideal oturma yüksekliğiyle salonunuzun en karakterli odak noktası olmaya aday.",
+    "hashtagler": [
+      "#puf",
+      "#tasarımpuf",
+      "#origamiart",
+      "#mobilyatabanı",
+      "#japandistyle",
+      "#modernpouf",
+      "#özgüntasarım",
+      "#içmarlık",
+      "#buklekumaş",
+      "#dekoratifmobilya",
+      "#furnitureconcept",
+      "#livingroomideas"
+    ],
+    "gorsel_prompt": "Professional product studio photograph of a single sculptural ottoman pouf inspired by origami crane folds. The pouf features asymmetrical, clean geometric faceted panels upholstered in premium off-white bouclé fabric with soft fog-grey subtle shade transitions along the folded seams. It stands on a slightly recessed matte black steel base. Minimalist Japandi aesthetic, set in a serene, bright studio environment with micro-cement floor and warm soft directional sunlight forming subtle shadows. 3/4 front camera angle, entire pouf visible, realistic realistic fabric texture and precise tailoring details, highly detailed, photorealistic, no text, no human, no animal, no logos.",
+    "gorsel_dosya": "images/2026-12-22-0003.jpg",
+    "ilham": "origami turna",
+    "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-22-0003.jpg"
   }
 ]

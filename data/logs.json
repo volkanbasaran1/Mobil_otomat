@@ -508,5 +508,11 @@
     "adim": "uret",
     "hata": false,
     "mesaj": "Tasarim #3 uretildi ve onaya gonderildi: Turna Katman Puf"
+  },
+  {
+    "zaman": "2026-12-22T23:54:49.689639Z",
+    "adim": "kontrol",
+    "hata": true,
+    "mesaj": "Telegram sohbeti bulunamadi. Botu acip Start'a bastin mi?"
   }
 ]

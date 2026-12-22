@@ -442,5 +442,11 @@
     "adim": "uret",
     "hata": false,
     "mesaj": "Tasarim #2 uretildi ve onaya gonderildi: Granat Kanepe"
+  },
+  {
+    "zaman": "2026-12-22T12:18:07.496098Z",
+    "adim": "paylas",
+    "hata": false,
+    "mesaj": "Instagram henuz bagli degil (IG_USER_ID / IG_ACCESS_TOKEN yok)"
   }
 ]

@@ -274,5 +274,83 @@
     "adim": "uret",
     "hata": true,
     "mesaj": "Hicbir ucretsiz kaynaktan gorsel alinamadi"
+  },
+  {
+    "zaman": "2026-12-22T07:23:44.781422Z",
+    "adim": "uret",
+    "hata": false,
+    "mesaj": "Bekleyen tasarim #1 gecersiz sayildi"
+  },
+  {
+    "zaman": "2026-12-22T07:23:44.782327Z",
+    "adim": "uret",
+    "hata": false,
+    "mesaj": "Bugunun kategorisi: kanepe, esin kaynagi: kristal kume"
+  },
+  {
+    "zaman": "2026-12-22T07:23:44.935038Z",
+    "adim": "model",
+    "hata": false,
+    "mesaj": "Bulunan metin modelleri: ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'] | gorsel: ['gemini-3.1-flash-image', 'gemini-3.1-flash-image-preview', 'gemini-3.1-flash-lite-image', 'gemini-3-pro-image']"
+  },
+  {
+    "zaman": "2026-12-22T07:23:45.065794Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-22T07:23:55.195855Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-22T07:25:00.244737Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.8-flash: baglanti/zaman asimi (ReadTimeout)"
+  },
+  {
+    "zaman": "2026-12-22T07:25:05.364555Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-22T07:25:17.763300Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.7-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-22T07:25:37.887763Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-22T07:26:09.668202Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.6-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-22T07:27:04.721515Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.6-flash: baglanti/zaman asimi (ReadTimeout)"
+  },
+  {
+    "zaman": "2026-12-22T07:27:13.767453Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.6-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-22T07:27:43.768579Z",
+    "adim": "uret",
+    "hata": true,
+    "mesaj": "Gemini metin hatasi: gemini-3.6-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
   }
 ]

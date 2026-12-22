@@ -352,5 +352,95 @@
     "adim": "uret",
     "hata": true,
     "mesaj": "Gemini metin hatasi: gemini-3.6-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-22T07:34:26.343033Z",
+    "adim": "uret",
+    "hata": false,
+    "mesaj": "Bekleyen tasarim #1 gecersiz sayildi"
+  },
+  {
+    "zaman": "2026-12-22T07:34:26.344171Z",
+    "adim": "uret",
+    "hata": false,
+    "mesaj": "Bugunun kategorisi: kanepe, esin kaynagi: nar"
+  },
+  {
+    "zaman": "2026-12-22T07:34:26.500448Z",
+    "adim": "model",
+    "hata": false,
+    "mesaj": "Bulunan metin modelleri: ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'] | gorsel: ['gemini-3.1-flash-image', 'gemini-3.1-flash-image-preview', 'gemini-3.1-flash-lite-image', 'gemini-3-pro-image']"
+  },
+  {
+    "zaman": "2026-12-22T07:34:30.350748Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.8-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-22T07:34:36.477908Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.8-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-22T07:34:48.597781Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-22T07:34:54.728399Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.7-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-22T07:35:06.874663Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.6-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-22T07:35:12.992154Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.6-flash: 429 {\n  \"error\": {\n    \"code\": 429,\n    \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error, head to: https://aistudio.google.com/do"
+  },
+  {
+    "zaman": "2026-12-22T07:35:27.952846Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.5-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-22T07:35:42.388543Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.5-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-22T07:35:57.254905Z",
+    "adim": "resim",
+    "hata": true,
+    "mesaj": "Cloudflare 404: {\"result\":null,\"success\":false,\"errors\":[{\"code\":7003,\"message\":\"Could not route to /client/v4/accounts/***/ai/run/@cf/black-forest-labs/flux-1-schnel"
+  },
+  {
+    "zaman": "2026-12-22T07:36:07.301376Z",
+    "adim": "resim",
+    "hata": true,
+    "mesaj": "Cloudflare 404: {\"result\":null,\"success\":false,\"errors\":[{\"code\":7003,\"message\":\"Could not route to /client/v4/accounts/***/ai/run/@cf/black-forest-labs/flux-1-schnel"
+  },
+  {
+    "zaman": "2026-12-22T07:36:17.441227Z",
+    "adim": "resim",
+    "hata": true,
+    "mesaj": "Gemini gemini-3.1-flash-image 429"
+  },
+  {
+    "zaman": "2026-12-22T07:36:23.672957Z",
+    "adim": "uret",
+    "hata": false,
+    "mesaj": "Tasarim #2 uretildi ve onaya gonderildi: Granat Kanepe"
   }
 ]

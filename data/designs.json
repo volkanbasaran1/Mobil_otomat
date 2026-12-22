@@ -3,7 +3,7 @@
     "id": 1,
     "tarih": "2026-12-21",
     "kategori": "mutfak dolabi",
-    "durum": "beklemede",
+    "durum": "suresi_doldu",
     "isim": "Fjord Hane",
     "stil": "İskandinav Minimalizm",
     "malzeme": "Mat Fincan Beyazı MDF ve FSC sertifikalı Dişbudak Ahşap Detaylar",
@@ -26,5 +26,36 @@
     "gorsel_prompt": "Photorealistic interior photograph of a modern Scandinavian kitchen, matte pastel sage green and crisp white cabinets with vertical natural ash wood slat accents, minimalist handleless design. Soft morning natural light streaming through a large window, light oak wooden flooring, minimal ceramic vases on the oak countertop, clean and airy atmosphere, architectural photography, 8k resolution, shot on 35mm lens, no text, no people, no logos.",
     "gorsel_dosya": "images/2026-12-21-0001.jpg",
     "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-21-0001.jpg"
+  },
+  {
+    "id": 2,
+    "tarih": "2026-12-22",
+    "kategori": "kanepe",
+    "durum": "beklemede",
+    "isim": "Granat Kanepe",
+    "stil": "Organik Modernizm",
+    "malzeme": "Fırınlanmış Gürgen İskelet, Yüksek Yoğunluklu Poliüretan Sünger, Premium İtalyan Kadife",
+    "renk": "Koyu Nar Kırmızı, Derin Bordo ve Mat Antrasit Metal",
+    "aciklama": "Nar tanelerinin asimetrik ve dolgun formundan ilham alan Granat, evinizde adeta yaşayan bir heykel gibi duruyor. 220x95 cm ölçülerindeki bu zarif tasarım, kadifenin yumuşak dokunuşuyla birleşerek benzersiz bir sarılış ve konfor sunuyor. Doğanın en gizemli geometrisini modern yaşam alanlarına taşıyan bu parça, hem estetik hem de ergonomik beklentileri kusursuzca karşılıyor.",
+    "hashtagler": [
+      "#GranatKanepe",
+      "#NarTasarim",
+      "#ModernKanepe",
+      "#IcMimarlik",
+      "#TasarimMobilya",
+      "#KadifeKoltuk",
+      "#EvDekorasyonu",
+      "#LuksTasarim",
+      "#OzgunTasarim",
+      "#SalonDekorasyonu",
+      "#PomegranateDesign",
+      "#VelvetSofa",
+      "#InteriorDesign",
+      "#ContemporaryFurniture"
+    ],
+    "gorsel_prompt": "A single modern sofa inspired by a pomegranate, physically realistic, featuring a solid dark anthracite metal frame and upholstered in deep pomegranate red and burgundy premium velvet with subtle segment curves. The texture of the rich velvet is clearly visible. Placed in a minimalist, chic living room with soft natural daylight. 3/4 front camera angle, capturing the entire sofa clearly. No text, no logos, no humans, no animal figures.",
+    "gorsel_dosya": "images/2026-12-22-0002.jpg",
+    "ilham": "nar",
+    "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-22-0002.jpg"
   }
 ]

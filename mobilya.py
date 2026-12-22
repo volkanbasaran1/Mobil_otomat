@@ -29,8 +29,14 @@ REPO = os.environ.get("GITHUB_REPOSITORY", "volkanbasaran1/Mobil_otomat")
 GEMINI_KEY = os.environ.get("GEMINI_API_KEY", "")
 TG_TOKEN = os.environ.get("TELEGRAM_BOT_TOKEN", "")
 TG_CHAT = os.environ.get("TELEGRAM_CHAT_ID", "")
-CF_ACCOUNT = os.environ.get("CLOUDFLARE_ACCOUNT_ID", "")
-CF_TOKEN = os.environ.get("CLOUDFLARE_API_TOKEN", "")
+def _ayikla(ham, desen):
+    """Yanlislikla fazladan satir/bosluk/komut yapistirilmissa gercek degeri bulur."""
+    m = re.search(desen, ham or "")
+    return m.group(0) if m else (ham or "").strip()
+
+
+CF_ACCOUNT = _ayikla(os.environ.get("CLOUDFLARE_ACCOUNT_ID", ""), r"[0-9a-fA-F]{32}")
+CF_TOKEN = _ayikla(os.environ.get("CLOUDFLARE_API_TOKEN", ""), r"[A-Za-z0-9_-]{35,}")
 CF_MODEL = os.environ.get("CLOUDFLARE_IMAGE_MODEL", "@cf/black-forest-labs/flux-1-schnell")
 IG_USER = os.environ.get("IG_USER_ID", "")
 IG_TOKEN = os.environ.get("IG_ACCESS_TOKEN", "")
@@ -149,7 +155,7 @@ def modelleri_sec():
         log("model", f"Model listesi alinamadi, yedek liste kullaniliyor: {e}", hata=True)
     ozel_metin = os.environ.get("GEMINI_TEXT_MODEL")
     ozel_resim = os.environ.get("GEMINI_IMAGE_MODEL")
-    _MODEL_ONBELLEK["metin"] = ([ozel_metin] if ozel_metin else []) + (metin[:5] or YEDEK_METIN)
+    _MODEL_ONBELLEK["metin"] = ([ozel_metin] if ozel_metin else []) + (metin[:3] or YEDEK_METIN)
     _MODEL_ONBELLEK["resim"] = ([ozel_resim] if ozel_resim else []) + (resim[:3] or YEDEK_RESIM)
     return _MODEL_ONBELLEK
 
@@ -160,7 +166,7 @@ def gemini_metin(istek):
     son_hata = None
     for model in modelleri_sec()["metin"]:
         url = f"https://generativelanguage.googleapis.com/v1beta/models/{model}:generateContent"
-        for deneme in range(4):
+        for deneme in range(3):
             try:
                 r = requests.post(url, params={"key": GEMINI_KEY}, json=govde, timeout=45)
             except requests.RequestException as e:
@@ -178,7 +184,7 @@ def gemini_metin(istek):
             son_hata = f"{model}: {r.status_code} {r.text[:200]}"
             log("metin", son_hata, hata=True)
             if r.status_code in (429, 500, 503):
-                time.sleep(20 * (deneme + 1))  # 20, 40, 60, 80 sn bekle
+                time.sleep(10 * (deneme + 1))  # 10, 20, 30 sn bekle
                 continue
             break  # 400/403/404 gibi: bu modelle olmaz, siradaki modele gec
     raise RuntimeError("Gemini metin hatasi: " + str(son_hata))

@@ -706,5 +706,11 @@
     "adim": "uret",
     "hata": true,
     "mesaj": "Hicbir ucretsiz kaynaktan gorsel alinamadi"
+  },
+  {
+    "zaman": "2026-12-24T18:26:57.111984Z",
+    "adim": "kontrol",
+    "hata": true,
+    "mesaj": "Telegram sohbeti bulunamadi. Botu acip Start'a bastin mi?"
   }
 ]

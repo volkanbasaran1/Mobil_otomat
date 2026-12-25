@@ -62,7 +62,7 @@
     "id": 3,
     "tarih": "2026-12-22",
     "kategori": "puf",
-    "durum": "beklemede",
+    "durum": "suresi_doldu",
     "isim": "Turna Katman Puf",
     "stil": "Geometrik Japandi & Minimalist Studio",
     "malzeme": "Gizli Ahşap ve Çelik İskelet, Yüksek Dansite HR Sünger, Dokulu Kırık Beyaz Bukle Kumaş ve Mat Siyah Metal Kaide",
@@ -86,5 +86,34 @@
     "gorsel_dosya": "images/2026-12-22-0003.jpg",
     "ilham": "origami turna",
     "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-22-0003.jpg"
+  },
+  {
+    "id": 4,
+    "tarih": "2026-12-25",
+    "kategori": "yemek sandalyesi",
+    "durum": "beklemede",
+    "isim": "Chroma Sandalye",
+    "stil": "Organik Modern / Avant-Garde",
+    "malzeme": "Mat siyah toz boya kaplı çelik iskelet, fırınlanmış gürgen ahşap destekler, yüksek dansiteli poliüretan sünger, iki tonlu geçişli İtalyan kadife kaplama",
+    "renk": "Zümrüt Yeşili ve Kehribar Sarısı Degrade",
+    "aciklama": "Bukalemunların renk değiştiren zarif yapısından ilham alan Chroma, yemek masanıza doğanın en akışkan halini taşıyor. 48x52x85 cm ölçülerindeki bu ergonomik tasarım, hafif kavisli sırtlığıyla saatler süren sohbetler için kusursuz konfor sunuyor. Işığa göre ton değiştiren kadife dokusu ve mat çelik ayaklarıyla mekanınızın tartışmasız odak noktası olacak.",
+    "hashtagler": [
+      "#ChromaSandals",
+      "#BukalemunTasarim",
+      "#YemekMadasiTasarimi",
+      "#ModernSandalye",
+      "#KadifeSandalye",
+      "#InteriorDesign",
+      "#DiningChair",
+      "#EvDekorasyonu",
+      "#OzgünTasarim",
+      "#MobilyaTasarimi",
+      "#DesignInspiration",
+      "#LuksEvler"
+    ],
+    "gorsel_prompt": "A single modern dining chair inspired by chameleon color transitions, physically realistic, matte black powder-coated slender steel frame, high-density polyurethane foam padding, premium Italian velvet upholstery with a smooth gradient from emerald green to amber yellow. Sleek curved backrest wrapping around organically. Set in a minimalist, bright studio background with soft natural lighting, 3/4 front view angle, the entire furniture is fully visible, high-end product photography style, no text, no logo, no humans, no animals.",
+    "gorsel_dosya": "images/2026-12-25-0004.jpg",
+    "ilham": "bukalemun",
+    "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-25-0004.jpg"
   }
 ]

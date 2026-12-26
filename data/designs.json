@@ -91,7 +91,7 @@
     "id": 4,
     "tarih": "2026-12-25",
     "kategori": "yemek sandalyesi",
-    "durum": "beklemede",
+    "durum": "suresi_doldu",
     "isim": "Chroma Sandalye",
     "stil": "Organik Modern / Avant-Garde",
     "malzeme": "Mat siyah toz boya kaplı çelik iskelet, fırınlanmış gürgen ahşap destekler, yüksek dansiteli poliüretan sünger, iki tonlu geçişli İtalyan kadife kaplama",
@@ -115,5 +115,36 @@
     "gorsel_dosya": "images/2026-12-25-0004.jpg",
     "ilham": "bukalemun",
     "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-25-0004.jpg"
+  },
+  {
+    "id": 5,
+    "tarih": "2026-12-26",
+    "kategori": "tekli koltuk",
+    "durum": "beklemede",
+    "isim": "Nmtra Berjer",
+    "stil": "Organik Modernizm",
+    "malzeme": "Fırınlanmış gürgen iskelet, pirinç detaylı mat siyah çelik ayaklar, yüksek dansiteli HR sünger, degrade geçişli İtalyan kadife kumaş",
+    "renk": "Saydam Beyaz, Su Yeşili ve Yumuşak Mercan",
+    "aciklama": "Denizanasının akışkan formundan ve katmanlı yapısından ilham alan Nmtra Berjer, 85x90x78 cm ölçüleriyle yaşam alanınıza okyanusun sakinliğini taşıyor. Ergonomik sırt yapısı ve yüksek yoğunluklu sünger dolgusu sayesinde masalsı bir estetiği üstün konforla buluşturuyor. Tamamen gerçeğe dönüştürülebilir malzemelerle üretilen bu parça, mekanınızın oda noktası olmaya aday.",
+    "hashtagler": [
+      "#NmtraBerjer",
+      "#DenizAnasiTasarim",
+      "#ModernBerjer",
+      "#OturmaOdam",
+      "#IcMimarlik",
+      "#TasarimMobilya",
+      "#KadifeKoltuk",
+      "#EvDekorasyonu",
+      "#DegradeTasarim",
+      "#OnyxDesign",
+      "#JellyfishChair",
+      "#ModernFurniture",
+      "#InteriorDesign",
+      "#UniqueDesign"
+    ],
+    "gorsel_prompt": "A single lounge chair inspired by jellyfish, physically realistic, matte black steel legs with subtle brass accents, high-density HR sponge padding, smooth gradient Italian velvet upholstery transitioning from translucent white to soft sea green and coral. Minimalist modern living room background with soft natural lighting, 3/4 front angle view, the entire furniture piece is clearly visible. No text, no logos, no humans, no animal figures.",
+    "gorsel_dosya": "images/2026-12-26-0005.jpg",
+    "ilham": "denizanasi",
+    "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-26-0005.jpg"
   }
 ]

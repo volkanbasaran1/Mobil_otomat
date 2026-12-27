@@ -940,5 +940,89 @@
     "adim": "kontrol",
     "hata": true,
     "mesaj": "Telegram sohbeti bulunamadi. Botu acip Start'a bastin mi?"
+  },
+  {
+    "zaman": "2026-12-27T15:56:26.995781Z",
+    "adim": "uret",
+    "hata": false,
+    "mesaj": "Bekleyen tasarim #5 gecersiz sayildi"
+  },
+  {
+    "zaman": "2026-12-27T15:56:26.997217Z",
+    "adim": "uret",
+    "hata": false,
+    "mesaj": "Bugunun kategorisi: bank, esin kaynagi: flamingo"
+  },
+  {
+    "zaman": "2026-12-27T15:56:27.090595Z",
+    "adim": "model",
+    "hata": false,
+    "mesaj": "Bulunan metin modelleri: ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'] | gorsel: ['gemini-3.1-flash-image', 'gemini-3.1-flash-image-preview', 'gemini-3.1-flash-lite-image', 'gemini-3-pro-image']"
+  },
+  {
+    "zaman": "2026-12-27T15:57:07.143902Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.8-flash: baglanti/zaman asimi (ReadTimeout)"
+  },
+  {
+    "zaman": "2026-12-27T15:57:52.211113Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.8-flash: baglanti/zaman asimi (ReadTimeout)"
+  },
+  {
+    "zaman": "2026-12-27T15:58:00.060699Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.7-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-27T15:58:08.603560Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.7-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-27T15:59:00.672342Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.6-flash: baglanti/zaman asimi (ReadTimeout)"
+  },
+  {
+    "zaman": "2026-12-27T15:59:06.591271Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.6-flash: 503 {\n  \"error\": {\n    \"code\": 503,\n    \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later.\",\n    \"status\": \"UNAVAILABLE\"\n  }\n}\n"
+  },
+  {
+    "zaman": "2026-12-27T15:59:56.433117Z",
+    "adim": "resim",
+    "hata": true,
+    "mesaj": "Cloudflare 404: {\"result\":null,\"success\":false,\"errors\":[{\"code\":7003,\"message\":\"Could not route to /client/v4/accounts/***/ai/run/@cf/black-forest-labs/flux-1-schnel"
+  },
+  {
+    "zaman": "2026-12-27T16:00:06.474323Z",
+    "adim": "resim",
+    "hata": true,
+    "mesaj": "Cloudflare 404: {\"result\":null,\"success\":false,\"errors\":[{\"code\":7003,\"message\":\"Could not route to /client/v4/accounts/***/ai/run/@cf/black-forest-labs/flux-1-schnel"
+  },
+  {
+    "zaman": "2026-12-27T16:00:16.573076Z",
+    "adim": "resim",
+    "hata": true,
+    "mesaj": "Gemini gemini-3.1-flash-image 429"
+  },
+  {
+    "zaman": "2026-12-27T16:00:18.736923Z",
+    "adim": "resim",
+    "hata": true,
+    "mesaj": "Pollinations 503"
+  },
+  {
+    "zaman": "2026-12-27T16:00:18.738138Z",
+    "adim": "uret",
+    "hata": true,
+    "mesaj": "Hicbir ucretsiz kaynaktan gorsel alinamadi"
   }
 ]

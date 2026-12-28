@@ -1102,5 +1102,11 @@
     "adim": "uret",
     "hata": true,
     "mesaj": "Telegram sohbeti bulunamadi. Botu acip Start'a bastin mi?"
+  },
+  {
+    "zaman": "2026-12-28T23:32:49.784795Z",
+    "adim": "kontrol",
+    "hata": true,
+    "mesaj": "Telegram sohbeti bulunamadi. Botu acip Start'a bastin mi?"
   }
 ]

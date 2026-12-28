@@ -120,7 +120,7 @@
     "id": 5,
     "tarih": "2026-12-26",
     "kategori": "tekli koltuk",
-    "durum": "beklemede",
+    "durum": "suresi_doldu",
     "isim": "Nmtra Berjer",
     "stil": "Organik Modernizm",
     "malzeme": "Fırınlanmış gürgen iskelet, pirinç detaylı mat siyah çelik ayaklar, yüksek dansiteli HR sünger, degrade geçişli İtalyan kadife kumaş",
@@ -146,5 +146,34 @@
     "gorsel_dosya": "images/2026-12-26-0005.jpg",
     "ilham": "denizanasi",
     "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-26-0005.jpg"
+  },
+  {
+    "id": 6,
+    "tarih": "2026-12-28",
+    "kategori": "bank",
+    "durum": "beklemede",
+    "isim": "Kovan Heykelsi Bank",
+    "stil": "Heykelsi Organik Minimalizm",
+    "malzeme": "Masif fırınlanmış Amerikan ceviz kaide, fırçalanmış şampanya pirinç strüktür, 35 DNS HR sünger, bal rengi yün bukle kumaş ve mumlu doğal anilin deri döşeme",
+    "renk": "Balmumu Beji, Sıcak Kehribar ve Yanık Ceviz Kahvesi",
+    "aciklama": "Doğanın en kusursuz mimarisi olan peteklerin prizmatik dengesinden ilham alan Kovan Bank, geometrik ritmi rafine bir oturum konforuyla buluşturuyor. 150x48x44 cm ölçülerindeki kompakt gövdesinde, birbirine geçmeli üç yumuşak modül farklı sertlikteki HR sünger katmanlarıyla bedeni nazikçe destekliyor. Dokulu yün bukle ve patine alan mumlu derinin uyumu, antreden yatak ucuna uzanan her mekâna sakin ama güçlü bir karakter kazandırıyor.",
+    "hashtagler": [
+      "#kovanbank",
+      "#mobilyatasarimi",
+      "#heykelsimobilya",
+      "#benchdesign",
+      "#organikminimalizm",
+      "#icmimarlik",
+      "#furnituredesign",
+      "#dogalahsap",
+      "#leatherbench",
+      "#interiorstyling",
+      "#ozgundizayn",
+      "#luxuryminimalism"
+    ],
+    "gorsel_prompt": "A single sculptural upholstered bench inspired by abstract honeycomb geometry, set in a serene minimalist studio with warm neutral lime-wash walls and a light microcement floor. The bench features three seamlessly interlocking, softly faceted hexagonal cushion segments, upholstered in rich amber-honey wool bouclé and warm beeswax-beige matte aniline leather. The cushions rest upon a low-profile solid dark American walnut frame with subtle brushed champagne brass junction plates. Full furniture piece visible from 3/4 front angle, showing sturdy proportions and detailed woven fabric textures. Soft directional natural daylight streaming from the side creating gentle shadows, editorial interior design photography, highly realistic, clean architectural composition, no people, no animals, no text.",
+    "gorsel_dosya": "images/2026-12-28-0006.jpg",
+    "ilham": "ari petegi",
+    "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-28-0006.jpg"
   }
 ]

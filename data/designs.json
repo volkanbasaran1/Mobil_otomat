@@ -151,7 +151,7 @@
     "id": 6,
     "tarih": "2026-12-28",
     "kategori": "bank",
-    "durum": "beklemede",
+    "durum": "suresi_doldu",
     "isim": "Kovan Heykelsi Bank",
     "stil": "Heykelsi Organik Minimalizm",
     "malzeme": "Masif fırınlanmış Amerikan ceviz kaide, fırçalanmış şampanya pirinç strüktür, 35 DNS HR sünger, bal rengi yün bukle kumaş ve mumlu doğal anilin deri döşeme",
@@ -175,5 +175,34 @@
     "gorsel_dosya": "images/2026-12-28-0006.jpg",
     "ilham": "ari petegi",
     "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-28-0006.jpg"
+  },
+  {
+    "id": 7,
+    "tarih": "2026-12-29",
+    "kategori": "berjer",
+    "durum": "beklemede",
+    "isim": "Vira Berjer",
+    "stil": "Organik Skandinav Modern",
+    "malzeme": "Masif dişbudak ahşap iskelet, 35 DNS HR sünger, dokulu İtalyan bukle kumaş, fırçalanmış bronz pirinç ayaklar",
+    "renk": "Derin Okyanus Mavisi, Deniz Köpüğü Krem ve Fırçalanmış Bronz",
+    "aciklama": "Okyanus dalgasının devrilmeden hemen önceki o zarif kıvrımından esinlenen Vira Berjer, mekanınıza akıcı bir dinamizm ve heykelsi bir zarafet katıyor. Asimetrik olarak yükselen ve oturma alanını bir dalga gibi sarmalayan yapısı, ergonomik bel desteğiyle üst düzey bir oturma konforu sunar. Dış kabuğundaki krem bukle kumaş ile iç kısmındaki derin okyanus mavisi doku arasındaki yumuşak geçiş, tasarıma derinlik kazandırır. 88x85x82 cm boyutlarındaki bu özel parça, tek başına tüm odanın odak noktası olmaya aday.",
+    "hashtagler": [
+      "#ViraBerjer",
+      "#MobilyaTasarimi",
+      "#BerjerModelleri",
+      "#InteriorDesign",
+      "#OrganicModern",
+      "#OkyanusTasarim",
+      "#LuksMobilya",
+      "#TasarimBerjer",
+      "#BukleKumas",
+      "#ModernArmchair",
+      "#DizaynMobilya",
+      "#EvDekorasyonu"
+    ],
+    "gorsel_prompt": "A single sculpted modern armchair inspired by the organic sweep of a cresting ocean wave. Asymmetrical fluid backrest seamlessly curving around to form a cozy armrest. Upholstered in premium deep ocean teal blue textured bouclé fabric on the inside seat, contrasting with a seafoam cream woven fabric on the outer shell. Supported by subtle brushed bronze brass feet with an exposed curved natural light ash wood trim sweeping along the outer silhouette. Set in a warm minimalist studio with soft natural light, neutral beige wall backdrop, 3/4 front camera angle displaying the full armchair, highly detailed fabric texture, realistic materials, no text, no logos, no people.",
+    "gorsel_dosya": "images/2026-12-29-0007.jpg",
+    "ilham": "okyanus dalgasi",
+    "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-29-0007.jpg"
   }
 ]

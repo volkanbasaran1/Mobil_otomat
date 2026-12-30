@@ -180,7 +180,7 @@
     "id": 7,
     "tarih": "2026-12-29",
     "kategori": "berjer",
-    "durum": "beklemede",
+    "durum": "suresi_doldu",
     "isim": "Vira Berjer",
     "stil": "Organik Skandinav Modern",
     "malzeme": "Masif dişbudak ahşap iskelet, 35 DNS HR sünger, dokulu İtalyan bukle kumaş, fırçalanmış bronz pirinç ayaklar",
@@ -204,5 +204,35 @@
     "gorsel_dosya": "images/2026-12-29-0007.jpg",
     "ilham": "okyanus dalgasi",
     "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-29-0007.jpg"
+  },
+  {
+    "id": 8,
+    "tarih": "2026-12-30",
+    "kategori": "kanepe",
+    "durum": "beklemede",
+    "isim": "Radia Kanepe",
+    "stil": "Retro-Futurist Minimalizm",
+    "malzeme": "Fırınlanmış gürgen ahşap iç iskelet, mat şampanya pirinç kaplama dairesel çelik dış strüktür, 35 DNS HR sünger, dokulu keten ve şönil kumaş",
+    "renk": "Sıcak Gün Batımı Turuncusu, Krem Yulaf ve Mat Şampanya Pirinç",
+    "aciklama": "Eğlence parklarının ikonik çark strüktüründen ve dairesel hareket ritminden ilham alan Radia Kanepe, mekanınıza neşeli bir zarafet katıyor. Radyal dikişli kavisli sırt yapısı ve havada süzülüyormuş hissi veren çelik dış çerçevesiyle 220x95x82 cm boyutlarında benzersiz bir duruş sergiler. Derin ve ergonomik oturum alanı, yüksek yoğunluklu HR sünger dolgusuyla gün boyu süren yumuşak bir konfor sunuyor.",
+    "hashtagler": [
+      "#RadiaKanepe",
+      "#TasarimMobilya",
+      "#ModernKanepe",
+      "#IcmimariTasarim",
+      "#LüksMobilya",
+      "#MobilyaTasarimi",
+      "#TurkTasarimcilar",
+      "#InteriorDesign",
+      "#SofaDesign",
+      "#StatementFurniture",
+      "#RetroFuturism",
+      "#ArchitectureInspired",
+      "#LivingRoomVibes"
+    ],
+    "gorsel_prompt": "A professional studio product photograph of a unique modern sofa inspired by the geometric rhythm and circular form of a Ferris wheel. The sofa features a soft, sweeping curved backrest with subtle radial stitched paneling upholstered in warm sunset orange textured chenille fabric. A sleek, tubular matte champagne brass outer steel frame arches subtly along the back and sides like an industrial wheel structure. The deep, plush seat cushion is upholstered in a contrasting creamy oat white linen fabric. The entire sofa is fully visible, standing sturdily on a smooth light-gray micro-cement floor in a minimalist studio setup with a soft off-white textured wall background. Soft natural light, shot from a 3/4 front angle, photorealistic, extremely detailed fabric texture, no humans, no text, no logos.",
+    "gorsel_dosya": "images/2026-12-30-0008.jpg",
+    "ilham": "eglence parki carki",
+    "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-30-0008.jpg"
   }
 ]

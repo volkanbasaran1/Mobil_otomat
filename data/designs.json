@@ -209,7 +209,7 @@
     "id": 8,
     "tarih": "2026-12-30",
     "kategori": "kanepe",
-    "durum": "beklemede",
+    "durum": "suresi_doldu",
     "isim": "Radia Kanepe",
     "stil": "Retro-Futurist Minimalizm",
     "malzeme": "Fırınlanmış gürgen ahşap iç iskelet, mat şampanya pirinç kaplama dairesel çelik dış strüktür, 35 DNS HR sünger, dokulu keten ve şönil kumaş",
@@ -234,5 +234,34 @@
     "gorsel_dosya": "images/2026-12-30-0008.jpg",
     "ilham": "eglence parki carki",
     "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-30-0008.jpg"
+  },
+  {
+    "id": 9,
+    "tarih": "2026-12-31",
+    "kategori": "puf",
+    "durum": "beklemede",
+    "isim": "Apten Puf",
+    "stil": "Heykelsi Minimalizm",
+    "malzeme": "Fırınlanmış masif gürgen iç karkas, 36 DNS yüksek elastikiyetli HR sünger, dış gövdede pürüzsüz mat gece antrasiti mikro nubuk, oturumda yoğun dokulu kırık beyaz alpaka bukle kumaş, fırçalanmış safran sarısı pirinç gizli baza",
+    "renk": "Gece Antrasiti, Kutup Beyazı ve Sıcak Safran Pirinç",
+    "aciklama": "Kutup soğuğunda dimdik duran imparator penguenlerin asil silüetinden ve aerodinamik gövde hatlarından ilham alan Apten Puf, heykelsi bir sığınak hissi yaratıyor. Gövdeyi bir pelerin gibi saran koyu antrasit nubuk dış kalkan, içerideki dolgun ve organik formlu kırık beyaz bukle minderi adeta kucaklıyor. 82 cm genişlik, 76 cm derinlik ve 46 cm oturum yüksekliğiyle tasarlanan bu monolitik parça, yaşam alanınıza hem güçlü bir görsel imza hem de dinlendirici bir ergonomi katıyor.",
+    "hashtagler": [
+      "#mobilyatasarimi",
+      "#puf",
+      "#heykelsimobilya",
+      "#icmimari",
+      "#ozguntasarim",
+      "#oturmaodasi",
+      "#buklekumas",
+      "#modernmobilya",
+      "#luksdekorasyon",
+      "#sculpturalfurniture",
+      "#minimalistdesign",
+      "#poufdesign"
+    ],
+    "gorsel_prompt": "Commercial editorial studio product photography of a single sculptural luxury pouf ottoman inspired by penguin anatomy and posture. The design features a smooth, wrap-around curved outer backrest shell upholstered in matte deep midnight-anthracite micro-nubuck leather, embracing a plump, seamless organic oval seat cushion tailored in dense, tactile off-white alpaca bouclé fabric. A subtle recessed circular plinth base in brushed saffron-gold brass peeks from the bottom edge. Set in an elegant, airy minimalist gallery space with a seamless pale warm greige limewash wall and smooth micro-cement floor. Soft directional morning sunlight creating delicate soft-edge shadows, 3/4 front three-quarter perspective, entire pouf fully framed and visible, tangible textile textures, photorealistic, 8k, high-end interior catalog shot, no text, no branding, no humans, no animals.",
+    "gorsel_dosya": "images/2026-12-31-0009.jpg",
+    "ilham": "penguen",
+    "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-31-0009.jpg"
   }
 ]

@@ -1366,5 +1366,65 @@
     "adim": "kontrol",
     "hata": true,
     "mesaj": "Telegram sohbeti bulunamadi. Botu acip Start'a bastin mi?"
+  },
+  {
+    "zaman": "2027-01-01T17:11:11.365969Z",
+    "adim": "uret",
+    "hata": false,
+    "mesaj": "Bekleyen tasarim #9 gecersiz sayildi"
+  },
+  {
+    "zaman": "2027-01-01T17:11:11.370435Z",
+    "adim": "uret",
+    "hata": false,
+    "mesaj": "Bugunun kategorisi: yemek sandalyesi, esin kaynagi: yaprak damarlari"
+  },
+  {
+    "zaman": "2027-01-01T17:11:11.495565Z",
+    "adim": "model",
+    "hata": false,
+    "mesaj": "Bulunan metin modelleri: ['gemini-3.8-flash', 'gemini-3.7-flash', 'gemini-3.6-flash', 'gemini-3.5-flash', 'gemini-3.5-flash-lite', 'gemini-3.1-flash-lite'] | gorsel: ['gemini-3.1-flash-image', 'gemini-3.1-flash-image-preview', 'gemini-3.1-flash-lite-image', 'gemini-3-pro-image']"
+  },
+  {
+    "zaman": "2027-01-01T17:11:51.563514Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.8-flash: baglanti/zaman asimi (ReadTimeout)"
+  },
+  {
+    "zaman": "2027-01-01T17:12:36.627220Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.8-flash: baglanti/zaman asimi (ReadTimeout)"
+  },
+  {
+    "zaman": "2027-01-01T17:13:21.691086Z",
+    "adim": "metin",
+    "hata": true,
+    "mesaj": "gemini-3.7-flash: baglanti/zaman asimi (ReadTimeout)"
+  },
+  {
+    "zaman": "2027-01-01T17:13:42.489418Z",
+    "adim": "resim",
+    "hata": true,
+    "mesaj": "Cloudflare 404: {\"result\":null,\"success\":false,\"errors\":[{\"code\":7003,\"message\":\"Could not route to /client/v4/accounts/***/ai/run/@cf/black-forest-labs/flux-1-schnel"
+  },
+  {
+    "zaman": "2027-01-01T17:13:52.539958Z",
+    "adim": "resim",
+    "hata": true,
+    "mesaj": "Cloudflare 404: {\"result\":null,\"success\":false,\"errors\":[{\"code\":7003,\"message\":\"Could not route to /client/v4/accounts/***/ai/run/@cf/black-forest-labs/flux-1-schnel"
+  },
+  {
+    "zaman": "2027-01-01T17:14:02.636686Z",
+    "adim": "resim",
+    "hata": true,
+    "mesaj": "Gemini gemini-3.1-flash-image 429"
+  },
+  {
+    "zaman": "2027-01-01T17:14:10.401196Z",
+    "adim": "uret",
+    "hata": true,
+    "mesaj": "Telegram sohbeti bulunamadi. Botu acip Start'a bastin mi?"
   }
 ]

@@ -239,7 +239,7 @@
     "id": 9,
     "tarih": "2026-12-31",
     "kategori": "puf",
-    "durum": "beklemede",
+    "durum": "suresi_doldu",
     "isim": "Apten Puf",
     "stil": "Heykelsi Minimalizm",
     "malzeme": "Fırınlanmış masif gürgen iç karkas, 36 DNS yüksek elastikiyetli HR sünger, dış gövdede pürüzsüz mat gece antrasiti mikro nubuk, oturumda yoğun dokulu kırık beyaz alpaka bukle kumaş, fırçalanmış safran sarısı pirinç gizli baza",
@@ -263,5 +263,34 @@
     "gorsel_dosya": "images/2026-12-31-0009.jpg",
     "ilham": "penguen",
     "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2026-12-31-0009.jpg"
+  },
+  {
+    "id": 10,
+    "tarih": "2027-01-01",
+    "kategori": "yemek sandalyesi",
+    "durum": "beklemede",
+    "isim": "Vena Yemek Sandalyesi",
+    "stil": "Biyomorfik Organik Modern",
+    "malzeme": "Masif Amerikan meşe iskelet, CNC frezeli heykelsi sırt omurgası, 32 DNS formlu dökme sünger, dokulu yün şönil kumaş ve mat yanık pirinç ayak pabuçları",
+    "renk": "Zeytin Yeşili, Sisli Adaçayı, Ham Meşe ve Yanık Pirinç",
+    "aciklama": "Bir yaprağın yaşam taşıyan damar ağından ilham alan Vena, taşıyıcı iskeleti gizlemek yerine sırt formunda heykelsi bir omurga olarak görünür kılıyor. Masif meşeden oyulmuş dikey kavis, beli kusursuzca destekleyen ve yaprak segmentleri gibi ayrışan dilimli yün döşemeyi incelikle kavrıyor. 56x58x82 cm boyutlarıyla hem hafif bir duruş sergiliyor hem de uzun akşam yemekleri için üst düzey ergonomik oturum sunuyor.",
+    "hashtagler": [
+      "#VenaSandalye",
+      "#YemekSandalyesi",
+      "#BiyomorfikTasarim",
+      "#OrganikModern",
+      "#MobilyaTasarimi",
+      "#AhsapZanaat",
+      "#DiningChairDesign",
+      "#BiophilicDesign",
+      "#SculpturalChair",
+      "#ModernZanaat",
+      "#MinimalLuks",
+      "#InteriorInspiration"
+    ],
+    "gorsel_prompt": "A solitary high-end designer dining chair inspired by leaf venation structures. The chair features a visible, continuous sculpted American oak backbone on the back that organically branches into supportive ribs, cradling a segmented, ergonomic backrest. Upholstered in tactile matte olive and dusty sage green wool-chenille fabric with subtle architectural stitch lines echoing natural branching veins. Slender, tapered solid oak legs anchored with discreet matte burnt-brass ferrules. Set in a quiet, minimalist interior studio with a smooth warm micro-cement floor and neutral limewash wall. Soft diffused natural window light coming from the side, 3/4 front-angle perspective showing the complete silhouette and unique back architecture, realistic textures, crisp shadows, 8k, architectural furniture catalog shot, no humans, no text.",
+    "gorsel_dosya": "images/2027-01-01-0010.jpg",
+    "ilham": "yaprak damarlari",
+    "gorsel_url": "https://raw.githubusercontent.com/volkanbasaran1/Mobil_otomat/main/images/2027-01-01-0010.jpg"
   }
 ]
